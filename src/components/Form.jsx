@@ -1,19 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-function Form({ onChange }) {
+function Form({ onChange, disabled }) {
+  const [ value, setValue ] = useState('');
   const handleChange = (e) => {
     e.preventDefault();
-    onChange(e.target[0].value);
-    e.target[0].value = '';
+    if (!value.trim()) return;
+    onChange(value);
+    setValue('');
   };
 
   return (
     <form className="crud__form form" name="form" onSubmit={handleChange}>
       <div className="crud__form-content">
         <label htmlFor="textarea">New Note</label>
-        <textarea type="text" name="textarea" id="textarea" rows={5} required/>
+        <textarea
+          id="textarea"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          disabled={disabled}
+          placeholder="Enter your note here..."
+          rows={5}
+          required
+        />
       </div>
-      <button className="crud__btn crud__btn-add" type="submit"></button>
+      <button
+        className="crud__btn crud__btn-add"
+        type="submit"
+        title="Add note..."
+        disabled={!value.trim() || disabled}
+      >
+      </button>
     </form>
   );
 };
